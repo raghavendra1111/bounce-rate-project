@@ -1,0 +1,18 @@
+# DVC pipeline: dvc repro   (run: dvc init once, then dvc add data/raw/medical_requests_v1.csv)
+stages:
+  validate:
+    cmd: python validation.py data/raw/medical_requests_v1.csv
+    deps: [validation.py, rules.py, data/raw/medical_requests_v1.csv]
+    outs: [reports/validation_report.html]
+    metrics: [results/validation_summary.json: {cache: false}]
+  clean:
+    cmd: python clean_data.py data/raw/medical_requests_v1.csv
+    deps: [clean_data.py, rules.py, data/raw/medical_requests_v1.csv]
+    outs: [data/clean/medical_requests_v2.csv]
+    metrics: [results/cleaning_log.json: {cache: false}]
+  experiments:
+    cmd: python experiments.py
+    deps: [experiments.py, params.yaml, data/clean/medical_requests_v2.csv]
+    params: [seed, test_fraction, intervention, success]
+    outs: [charts, results/scored_requests_for_powerbi.csv]
+    metrics: [results/results.json: {cache: false}, results/experiments.csv: {cache: false}]

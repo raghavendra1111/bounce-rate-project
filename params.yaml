@@ -1,0 +1,9 @@
+seed: 42
+test_fraction: 0.2            # last 20% of requests by date = hold-out test
+intervention:
+  effectiveness: 0.55         # share of predicted bounces actually prevented by the action (assumption - validate with the business)
+  cost_pct_of_ticket: 0.06    # extra inventory carrying / expedite cost, as % of the request value (assumption)
+  fixed_cost_inr: 20          # handling cost per action (assumption)
+success:
+  bounce_reduction: 0.30      # at least 30% lower bounce rate
+  revenue_gain_inr: 2000000   # at least 20 lakh INR (annualised)

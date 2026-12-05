@@ -1,0 +1,336 @@
+{
+ "file": "data/raw/medical_requests_v1.csv",
+ "rows": 120150,
+ "columns": 29,
+ "rules": 35,
+ "passed": 20,
+ "warnings": 6,
+ "failed": 9,
+ "bounce_rate": 0.11581356637536412,
+ "missing_pct": {
+  "patient_age": 2.02,
+  "stock_on_hand": 3.1,
+  "avg_daily_demand": 1.5,
+  "supplier_lead_time_days": 1.99,
+  "supplier_reliability": 4.97,
+  "wait_time_min": 3.97,
+  "has_insurance": 3.01
+ },
+ "rules_detail": [
+  {
+   "id": "V01",
+   "rule": "All expected columns are present",
+   "column": "schema",
+   "severity": "Error",
+   "violations": 0,
+   "pct": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "V02",
+   "rule": "request_id is unique (no duplicate records)",
+   "column": "request_id",
+   "severity": "Error",
+   "violations": 150,
+   "pct": 0.12484394506866417,
+   "status": "FAIL"
+  },
+  {
+   "id": "V03",
+   "rule": "request_date is a valid date and not in the future",
+   "column": "request_date",
+   "severity": "Error",
+   "violations": 20,
+   "pct": 0.016645859342488557,
+   "status": "FAIL"
+  },
+  {
+   "id": "V04",
+   "rule": "patient_age within [0, 100]",
+   "column": "patient_age",
+   "severity": "Error",
+   "violations": 25,
+   "pct": 0.020807324178110695,
+   "status": "FAIL"
+  },
+  {
+   "id": "V05",
+   "rule": "quantity_requested within [1, 50]",
+   "column": "quantity_requested",
+   "severity": "Error",
+   "violations": 30,
+   "pct": 0.024968789013732832,
+   "status": "FAIL"
+  },
+  {
+   "id": "V06",
+   "rule": "unit_price within [0.01, 50000]",
+   "column": "unit_price",
+   "severity": "Error",
+   "violations": 10,
+   "pct": 0.008322929671244279,
+   "status": "FAIL"
+  },
+  {
+   "id": "V07",
+   "rule": "discount_pct within [0, 100]",
+   "column": "discount_pct",
+   "severity": "Error",
+   "violations": 20,
+   "pct": 0.016645859342488557,
+   "status": "FAIL"
+  },
+  {
+   "id": "V08",
+   "rule": "stock_on_hand within [0, 100000]",
+   "column": "stock_on_hand",
+   "severity": "Error",
+   "violations": 40,
+   "pct": 0.033291718684977115,
+   "status": "FAIL"
+  },
+  {
+   "id": "V09",
+   "rule": "wait_time_min within [0, 480]",
+   "column": "wait_time_min",
+   "severity": "Error",
+   "violations": 25,
+   "pct": 0.020807324178110695,
+   "status": "FAIL"
+  },
+  {
+   "id": "V10",
+   "rule": "supplier_reliability within [0, 1]",
+   "column": "supplier_reliability",
+   "severity": "Error",
+   "violations": 15,
+   "pct": 0.012484394506866416,
+   "status": "FAIL"
+  },
+  {
+   "id": "V11",
+   "rule": "staff_on_duty within [1, 50]",
+   "column": "staff_on_duty",
+   "severity": "Error",
+   "violations": 0,
+   "pct": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "V12",
+   "rule": "supplier_lead_time_days within [0, 60]",
+   "column": "supplier_lead_time_days",
+   "severity": "Error",
+   "violations": 0,
+   "pct": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "V13",
+   "rule": "avg_daily_demand within [0.01, 10000]",
+   "column": "avg_daily_demand",
+   "severity": "Error",
+   "violations": 0,
+   "pct": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "V14",
+   "rule": "demand_last_7d within [0, 100000]",
+   "column": "demand_last_7d",
+   "severity": "Error",
+   "violations": 0,
+   "pct": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "V15",
+   "rule": "days_since_last_restock within [0, 365]",
+   "column": "days_since_last_restock",
+   "severity": "Error",
+   "violations": 0,
+   "pct": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "V16",
+   "rule": "reorder_level within [0, 100000]",
+   "column": "reorder_level",
+   "severity": "Error",
+   "violations": 0,
+   "pct": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "V17",
+   "rule": "patient_visits_last_6m within [0, 100]",
+   "column": "patient_visits_last_6m",
+   "severity": "Error",
+   "violations": 0,
+   "pct": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "V18",
+   "rule": "patient_prior_bounces within [0, 100]",
+   "column": "patient_prior_bounces",
+   "severity": "Error",
+   "violations": 0,
+   "pct": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "V19",
+   "rule": "is_peak_hour is 0/1",
+   "column": "is_peak_hour",
+   "severity": "Error",
+   "violations": 0,
+   "pct": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "V20",
+   "rule": "is_weekend is 0/1",
+   "column": "is_weekend",
+   "severity": "Error",
+   "violations": 0,
+   "pct": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "V21",
+   "rule": "is_flu_season is 0/1",
+   "column": "is_flu_season",
+   "severity": "Error",
+   "violations": 0,
+   "pct": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "V22",
+   "rule": "has_insurance is 0/1",
+   "column": "has_insurance",
+   "severity": "Error",
+   "violations": 0,
+   "pct": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "V23",
+   "rule": "prescription_valid is 0/1",
+   "column": "prescription_valid",
+   "severity": "Error",
+   "violations": 0,
+   "pct": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "V24",
+   "rule": "bounced is 0/1",
+   "column": "bounced",
+   "severity": "Error",
+   "violations": 0,
+   "pct": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "V25",
+   "rule": "store_type has only allowed values ['Hospital Pharmacy', 'Clinic Pharmacy', 'Retail Pharmacy']",
+   "column": "store_type",
+   "severity": "Warning",
+   "violations": 0,
+   "pct": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "V26",
+   "rule": "visit_type has only allowed values ['Walk-in', 'Prescription Refill', 'Emergency', 'Online Order']",
+   "column": "visit_type",
+   "severity": "Warning",
+   "violations": 301,
+   "pct": 0.2505201831044528,
+   "status": "WARN"
+  },
+  {
+   "id": "V27",
+   "rule": "medicine_category has only allowed values ['Antibiotics', 'Cardiac', 'Diabetes', 'Painkillers', 'Vitamins', 'Respiratory', 'Dermatology', 'Chronic Care']",
+   "column": "medicine_category",
+   "severity": "Warning",
+   "violations": 450,
+   "pct": 0.37453183520599254,
+   "status": "WARN"
+  },
+  {
+   "id": "V28",
+   "rule": "patient_gender has only allowed values ['Male', 'Female']",
+   "column": "patient_gender",
+   "severity": "Warning",
+   "violations": 0,
+   "pct": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "V29",
+   "rule": "store_id matches ST01-ST12",
+   "column": "store_id",
+   "severity": "Warning",
+   "violations": 150,
+   "pct": 0.12484394506866417,
+   "status": "WARN"
+  },
+  {
+   "id": "V30",
+   "rule": "Target 'bounced' has no missing values",
+   "column": "bounced",
+   "severity": "Error",
+   "violations": 0,
+   "pct": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "V31",
+   "rule": "Completeness: stock_on_hand missing <= 2%",
+   "column": "stock_on_hand",
+   "severity": "Warning",
+   "violations": 3725,
+   "pct": 3.1002913025384937,
+   "status": "WARN"
+  },
+  {
+   "id": "V32",
+   "rule": "Completeness: quantity_requested missing <= 2%",
+   "column": "quantity_requested",
+   "severity": "Warning",
+   "violations": 0,
+   "pct": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "V33",
+   "rule": "Completeness: wait_time_min missing <= 2%",
+   "column": "wait_time_min",
+   "severity": "Warning",
+   "violations": 4765,
+   "pct": 3.9658759883478987,
+   "status": "WARN"
+  },
+  {
+   "id": "V34",
+   "rule": "Completeness: supplier_reliability missing <= 2%",
+   "column": "supplier_reliability",
+   "severity": "Warning",
+   "violations": 5972,
+   "pct": 4.970453599667083,
+   "status": "WARN"
+  },
+  {
+   "id": "V35",
+   "rule": "Completeness: avg_daily_demand missing <= 2%",
+   "column": "avg_daily_demand",
+   "severity": "Warning",
+   "violations": 0,
+   "pct": 0.0,
+   "status": "PASS"
+  }
+ ]
+}

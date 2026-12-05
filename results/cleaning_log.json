@@ -1,0 +1,26 @@
+{
+ "rows_in": 120150,
+ "duplicate_rows_removed": 150,
+ "category_values_standardised": 750,
+ "rows_dropped_invalid_date": 20,
+ "rows_dropped_missing_target": 0,
+ "invalid_values_set_to_missing": {
+  "patient_age": 25,
+  "quantity_requested": 30,
+  "unit_price": 10,
+  "discount_pct": 20,
+  "stock_on_hand": 40,
+  "wait_time_min": 25,
+  "supplier_reliability": 15
+ },
+ "rows_out": 119980,
+ "columns_out": 34,
+ "bounce_rate": 0.11582763793965661,
+ "new_features": [
+  "stock_cover_days",
+  "demand_surge_ratio",
+  "stock_gap",
+  "stock_short",
+  "ticket_value"
+ ]
+}

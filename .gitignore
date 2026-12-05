@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+# large data files are tracked by DVC, not Git
+/data/raw/*.csv
+/data/clean/*.csv
+/results/scored_requests_for_powerbi.csv

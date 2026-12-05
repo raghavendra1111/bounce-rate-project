@@ -1,0 +1,731 @@
+{
+ "dataset": {
+  "file": "data/clean/medical_requests_v2.csv",
+  "sha256_12": "e1a0161bde67",
+  "rows": 119980,
+  "cols": 34,
+  "bounce_rate": 0.11582763793965661,
+  "date_min": "2025-11-01",
+  "date_max": "2026-10-31"
+ },
+ "split": {
+  "train": 95984,
+  "test": 23996,
+  "train_from": "2025-11-01",
+  "train_to": "2026-08-19",
+  "test_from": "2026-08-19",
+  "test_to": "2026-10-31",
+  "train_bounce": 0.11084139023170528,
+  "test_bounce": 0.1357726287714619
+ },
+ "features": {
+  "numeric": [
+   "city_tier",
+   "patient_age",
+   "unit_price",
+   "quantity_requested",
+   "discount_pct",
+   "stock_on_hand",
+   "reorder_level",
+   "avg_daily_demand",
+   "demand_last_7d",
+   "days_since_last_restock",
+   "supplier_lead_time_days",
+   "supplier_reliability",
+   "wait_time_min",
+   "staff_on_duty",
+   "is_peak_hour",
+   "is_weekend",
+   "is_flu_season",
+   "has_insurance",
+   "prescription_valid",
+   "patient_visits_last_6m",
+   "patient_prior_bounces",
+   "stock_cover_days",
+   "demand_surge_ratio",
+   "stock_gap",
+   "stock_short",
+   "ticket_value"
+  ],
+  "categorical": [
+   "store_id",
+   "store_type",
+   "visit_type",
+   "medicine_category"
+  ],
+  "excluded": [
+   "request_id",
+   "request_date",
+   "patient_gender",
+   "bounced"
+  ]
+ },
+ "missing_pct_v2": {
+  "unit_price": 0.01,
+  "discount_pct": 0.02,
+  "quantity_requested": 0.03,
+  "ticket_value": 0.03,
+  "demand_surge_ratio": 1.5,
+  "avg_daily_demand": 1.5,
+  "supplier_lead_time_days": 1.99,
+  "patient_age": 2.04,
+  "has_insurance": 3.01,
+  "stock_on_hand": 3.13,
+  "stock_short": 3.16,
+  "stock_gap": 3.16,
+  "wait_time_min": 3.99,
+  "stock_cover_days": 4.58,
+  "supplier_reliability": 4.98
+ },
+ "monthly_bounce": {
+  "2025-11": 0.1004217714400482,
+  "2025-12": 0.10134739308728764,
+  "2026-01": 0.09919465723826361,
+  "2026-02": 0.09787095372583098,
+  "2026-03": 0.10679900744416873,
+  "2026-04": 0.10387769565657588,
+  "2026-05": 0.12179110327258476,
+  "2026-06": 0.12319935529364359,
+  "2026-07": 0.13160460128680054,
+  "2026-08": 0.13213153724247226,
+  "2026-09": 0.12910485933503837,
+  "2026-10": 0.14089212025938297
+ },
+ "corr_with_target": {
+  "stock_short": 0.493,
+  "stock_cover_days": -0.236,
+  "stock_gap": -0.223,
+  "stock_on_hand": -0.204,
+  "wait_time_min": 0.142,
+  "quantity_requested": 0.134,
+  "ticket_value": 0.116,
+  "avg_daily_demand": -0.099
+ },
+ "rule_baseline_auc": 0.7796322750068216,
+ "model_comparison": [
+  {
+   "model": "Logistic Regression",
+   "best_params": {
+    "C": 0.01
+   },
+   "cv_auc_mean": 0.8626461316161278,
+   "cv_auc_std": 0.005522355550445706,
+   "cv_pr_mean": 0.5151822357801205,
+   "train_auc": 0.8652268289914402,
+   "test_auc": 0.8592836399474494,
+   "test_pr_auc": 0.560624999619423,
+   "test_ks": 0.5965958050928711,
+   "seconds": 14.299285650253296,
+   "gap": 0.005943189043990826
+  },
+  {
+   "model": "Decision Tree",
+   "best_params": {
+    "max_depth": 8,
+    "min_samples_leaf": 200
+   },
+   "cv_auc_mean": 0.8435719744037713,
+   "cv_auc_std": 0.006461420051626175,
+   "cv_pr_mean": 0.46486600032197917,
+   "train_auc": 0.8611671802606135,
+   "test_auc": 0.8435887927021454,
+   "test_pr_auc": 0.5169614992666938,
+   "test_ks": 0.5840856081554423,
+   "seconds": 78.0830225944519,
+   "gap": 0.017578387558468078
+  },
+  {
+   "model": "Random Forest",
+   "best_params": {
+    "min_samples_leaf": 50,
+    "max_features": 0.3,
+    "max_depth": 12
+   },
+   "cv_auc_mean": 0.8569555815764133,
+   "cv_auc_std": 0.006512452414836925,
+   "cv_pr_mean": 0.4959634226324102,
+   "train_auc": 0.9028757635770718,
+   "test_auc": 0.8550695274393303,
+   "test_pr_auc": 0.5373792424805387,
+   "test_ks": 0.5966440257506009,
+   "seconds": 45.438873291015625,
+   "gap": 0.04780623613774149
+  },
+  {
+   "model": "Gradient Boosting",
+   "best_params": {
+    "min_samples_leaf": 100,
+    "max_leaf_nodes": 8,
+    "max_iter": 150,
+    "learning_rate": 0.03,
+    "l2_regularization": 1
+   },
+   "cv_auc_mean": 0.8598845911481945,
+   "cv_auc_std": 0.0056443100190490935,
+   "cv_pr_mean": 0.4996562420369472,
+   "train_auc": 0.8672453299375814,
+   "test_auc": 0.8557020942566147,
+   "test_pr_auc": 0.5436689006648117,
+   "test_ks": 0.5955034843495401,
+   "seconds": 45.43302130699158,
+   "gap": 0.011543235680966712
+  }
+ ],
+ "best_by_cv": "Logistic Regression",
+ "champion": "Logistic Regression",
+ "lr_gap_to_best": 0.0,
+ "calibration_mean_pred": 0.13951530619752436,
+ "calibration_mean_obs": 0.1357726287714619,
+ "decile_table": [
+  {
+   "decile": 1,
+   "n": 2400,
+   "bounces": 1456,
+   "avg_p": 0.6213,
+   "rate": 0.6067,
+   "cum_capture": 0.4469,
+   "lift": 4.4683
+  },
+  {
+   "decile": 2,
+   "n": 2400,
+   "bounces": 844,
+   "avg_p": 0.3515,
+   "rate": 0.3517,
+   "cum_capture": 0.706,
+   "lift": 2.5901
+  },
+  {
+   "decile": 3,
+   "n": 2399,
+   "bounces": 313,
+   "avg_p": 0.1338,
+   "rate": 0.1305,
+   "cum_capture": 0.802,
+   "lift": 0.961
+  },
+  {
+   "decile": 4,
+   "n": 2400,
+   "bounces": 168,
+   "avg_p": 0.0779,
+   "rate": 0.07,
+   "cum_capture": 0.8536,
+   "lift": 0.5156
+  },
+  {
+   "decile": 5,
+   "n": 2399,
+   "bounces": 141,
+   "avg_p": 0.0573,
+   "rate": 0.0588,
+   "cum_capture": 0.8969,
+   "lift": 0.4329
+  },
+  {
+   "decile": 6,
+   "n": 2400,
+   "bounces": 94,
+   "avg_p": 0.0452,
+   "rate": 0.0392,
+   "cum_capture": 0.9257,
+   "lift": 0.2885
+  },
+  {
+   "decile": 7,
+   "n": 2399,
+   "bounces": 95,
+   "avg_p": 0.0368,
+   "rate": 0.0396,
+   "cum_capture": 0.9549,
+   "lift": 0.2917
+  },
+  {
+   "decile": 8,
+   "n": 2400,
+   "bounces": 67,
+   "avg_p": 0.0302,
+   "rate": 0.0279,
+   "cum_capture": 0.9754,
+   "lift": 0.2056
+  },
+  {
+   "decile": 9,
+   "n": 2399,
+   "bounces": 45,
+   "avg_p": 0.0242,
+   "rate": 0.0188,
+   "cum_capture": 0.9893,
+   "lift": 0.1382
+  },
+  {
+   "decile": 10,
+   "n": 2400,
+   "bounces": 35,
+   "avg_p": 0.0169,
+   "rate": 0.0146,
+   "cum_capture": 1.0,
+   "lift": 0.1074
+  }
+ ],
+ "annual_factor": 4.9324324324324325,
+ "test_days": 74,
+ "policies": {
+  "Do nothing": {
+   "flagged": 0,
+   "flag_rate": 0.0,
+   "bounces_caught": 0,
+   "recall": 0.0,
+   "precision": 0.0,
+   "bounce_reduction": 0.0,
+   "bounce_rate_after": 0.1357726287714619,
+   "revenue_recovered": 0.0,
+   "action_cost": 0.0,
+   "net_gain": 0.0,
+   "revenue_recovered_annual": 0.0,
+   "action_cost_annual": 0.0,
+   "net_gain_annual": 0.0
+  },
+  "Blanket (act on every request)": {
+   "flagged": 23996,
+   "flag_rate": 1.0,
+   "bounces_caught": 3258,
+   "recall": 1.0,
+   "precision": 0.1357726287714619,
+   "bounce_reduction": 0.55,
+   "bounce_rate_after": 0.06109768294715785,
+   "revenue_recovered": 1423028.8875000002,
+   "action_cost": 1373310.177475,
+   "net_gain": 49718.71002500015,
+   "revenue_recovered_annual": 7018993.8369932445,
+   "action_cost_annual": 6773759.65916723,
+   "net_gain_annual": 245234.17782601426
+  },
+  "Rule (stock short / cover < 1.5 d)": {
+   "flagged": 9997,
+   "flag_rate": 0.41661110185030836,
+   "bounces_caught": 2533,
+   "recall": 0.7774708410067526,
+   "precision": 0.25337601280384114,
+   "bounce_reduction": 0.42760896255371394,
+   "bounce_rate_after": 0.07771503583930654,
+   "revenue_recovered": 1179409.661375,
+   "action_cost": 587863.7597,
+   "net_gain": 591545.9016749999,
+   "revenue_recovered_annual": 5817358.4648902025,
+   "action_cost_annual": 2899598.2741959463,
+   "net_gain_annual": 2917760.190694256
+  },
+  "ML model (value-based)": {
+   "flagged": 4895,
+   "flag_rate": 0.20399233205534256,
+   "bounces_caught": 2287,
+   "recall": 0.7019643953345611,
+   "precision": 0.4672114402451481,
+   "bounce_reduction": 0.3860804174340086,
+   "bounce_rate_after": 0.0833534755792632,
+   "revenue_recovered": 1152456.016525,
+   "action_cost": 369790.89871,
+   "net_gain": 782665.1178150001,
+   "revenue_recovered_annual": 5684411.432859798,
+   "action_cost_annual": 1823968.6220155405,
+   "net_gain_annual": 3860442.8108442575
+  }
+ },
+ "economics_meta": {
+  "test_revenue": 14889836.29125,
+  "test_lost_revenue": 2587325.25,
+  "lost_annual": 12761806.97635135,
+  "test_bounces": 3258,
+  "base_bounce_rate": 0.1357726287714619,
+  "assumptions": {
+   "effectiveness": 0.55,
+   "cost_pct_of_ticket": 0.06,
+   "fixed_cost_inr": 20
+  }
+ },
+ "sensitivity": [
+  {
+   "effectiveness": 0.3,
+   "bounce_reduction": 0.1813075506445672,
+   "net_gain_annual": 1371177.3582175674,
+   "recovered_annual": 2866773.3487094594,
+   "cost_annual": 1495595.9904918917
+  },
+  {
+   "effectiveness": 0.4,
+   "bounce_reduction": 0.2659300184162063,
+   "net_gain_annual": 2351657.985793919,
+   "recovered_annual": 4005068.0905540544,
+   "cost_annual": 1653410.1047601353
+  },
+  {
+   "effectiveness": 0.5,
+   "bounce_reduction": 0.34499693063228976,
+   "net_gain_annual": 3358319.648355406,
+   "recovered_annual": 5118639.450118244,
+   "cost_annual": 1760319.8017628377
+  },
+  {
+   "effectiveness": 0.55,
+   "bounce_reduction": 0.3860804174340086,
+   "net_gain_annual": 3860442.8108442575,
+   "recovered_annual": 5684411.432859798,
+   "cost_annual": 1823968.6220155405
+  },
+  {
+   "effectiveness": 0.6,
+   "bounce_reduction": 0.42983425414364634,
+   "net_gain_annual": 4393364.072612163,
+   "recovered_annual": 6273458.39329054,
+   "cost_annual": 1880094.3206783782
+  },
+  {
+   "effectiveness": 0.7,
+   "bounce_reduction": 0.5124309392265194,
+   "net_gain_annual": 5449630.025694593,
+   "recovered_annual": 7437841.544662161,
+   "cost_annual": 1988211.5189675675
+  },
+  {
+   "effectiveness": 0.8,
+   "bounce_reduction": 0.5971761817065685,
+   "net_gain_annual": 6516887.94672365,
+   "recovered_annual": 8614094.973000001,
+   "cost_annual": 2097207.0262763514
+  }
+ ],
+ "test_metrics": {
+  "roc_auc": 0.859111093468685,
+  "gini": 0.7182221869373699,
+  "pr_auc": 0.5600369325109511,
+  "ks": 0.5967534620744972,
+  "brier": 0.08155704664830236,
+  "base_rate": 0.1357726287714619,
+  "train_base_rate": 0.11084139023170528,
+  "lift_top_decile": 4.468254552895437,
+  "precision": 0.4672114402451481,
+  "recall": 0.7019643953345611,
+  "f1": 0.5610204832576966,
+  "accuracy": 0.8508501416902817,
+  "tn": 18130,
+  "fp": 2608,
+  "fn": 971,
+  "tp": 2287,
+  "flag_rate": 0.20399233205534256
+ },
+ "perm_importance": {
+  "stock_short": 0.2364,
+  "wait_time_min": 0.0311,
+  "supplier_reliability": 0.0081,
+  "stock_gap": 0.0061,
+  "stock_on_hand": 0.0056,
+  "prescription_valid": 0.0054,
+  "stock_cover_days": 0.0052,
+  "visit_type": 0.0037,
+  "patient_prior_bounces": 0.0032,
+  "staff_on_duty": 0.0023
+ },
+ "odds_up": {
+  "num__stock_short": 3.125,
+  "num__wait_time_min": 1.471,
+  "cat__visit_type_Emergency": 1.431,
+  "num__stock_gap": 1.277,
+  "num__patient_prior_bounces": 1.18,
+  "num__supplier_lead_time_days": 1.134
+ },
+ "odds_down": {
+  "num__supplier_reliability": 0.761,
+  "num__stock_on_hand": 0.788,
+  "num__prescription_valid": 0.811,
+  "num__stock_cover_days": 0.83,
+  "cat__visit_type_Walk-in": 0.834,
+  "cat__visit_type_Prescription Refill": 0.855
+ },
+ "robustness": {
+  "cv_auc_folds": null,
+  "noise_auc": {
+   "0": 0.8592836399474494,
+   "0.05": 0.8592331251823075,
+   "0.1": 0.858966194684408,
+   "0.2": 0.8568312391240808,
+   "0.5": 0.8452860029668878
+  },
+  "missing_auc": {
+   "0": 0.8592836399474494,
+   "0.1": 0.8332182727461047,
+   "0.2": 0.8014944970135458,
+   "0.3": 0.7763591165549244
+  },
+  "monthly_test_auc": {
+   "2026-08": 0.8595660632554354,
+   "2026-09": 0.8535851665663572,
+   "2026-10": 0.864055575546683
+  },
+  "monthly_test_bounce": {
+   "2026-08": 0.13900568884491715,
+   "2026-09": 0.12910485933503837,
+   "2026-10": 0.14089212025938297
+  },
+  "monthly_test_pred": {
+   "2026-08": 0.143039283076114,
+   "2026-09": 0.13833270389061944,
+   "2026-10": 0.1392512561906328
+  },
+  "segments": {
+   "patient_gender": [
+    {
+     "segment": "Female",
+     "n": 12695,
+     "bounce_rate": 0.13784954706577393,
+     "auc": 0.854858604711871,
+     "action_rate": 0.20417487199684917,
+     "recall": 0.6994285714285714
+    },
+    {
+     "segment": "Male",
+     "n": 11301,
+     "bounce_rate": 0.1334395186266702,
+     "auc": 0.8639542102421991,
+     "action_rate": 0.20378727546234846,
+     "recall": 0.7049071618037135
+    }
+   ],
+   "age_group": [
+    {
+     "segment": "18-59",
+     "n": 17348,
+     "bounce_rate": 0.1353470140650219,
+     "auc": 0.8554279386712096,
+     "action_rate": 0.20457689647221583,
+     "recall": 0.6950596252129472
+    },
+    {
+     "segment": "60+",
+     "n": 4573,
+     "bounce_rate": 0.138421167723595,
+     "auc": 0.8710242901019238,
+     "action_rate": 0.20271156789853487,
+     "recall": 0.7203791469194313
+    },
+    {
+     "segment": "<18",
+     "n": 1615,
+     "bounce_rate": 0.13808049535603714,
+     "auc": 0.8538863976083708,
+     "action_rate": 0.20743034055727555,
+     "recall": 0.7040358744394619
+    }
+   ],
+   "store_type": [
+    {
+     "segment": "Clinic Pharmacy",
+     "n": 7898,
+     "bounce_rate": 0.1286401620663459,
+     "auc": 0.8606212257469561,
+     "action_rate": 0.1951126867561408,
+     "recall": 0.6968503937007874
+    },
+    {
+     "segment": "Hospital Pharmacy",
+     "n": 8035,
+     "bounce_rate": 0.12184194150591164,
+     "auc": 0.8668315811172954,
+     "action_rate": 0.19614187927815807,
+     "recall": 0.7242083758937692
+    },
+    {
+     "segment": "Retail Pharmacy",
+     "n": 8063,
+     "bounce_rate": 0.15664144859233536,
+     "auc": 0.8469893111638954,
+     "action_rate": 0.2205134565298276,
+     "recall": 0.6888361045130641
+    }
+   ],
+   "visit_type": [
+    {
+     "segment": "Emergency",
+     "n": 2346,
+     "bounce_rate": 0.1918158567774936,
+     "auc": 0.8543893577121425,
+     "action_rate": 0.24680306905370844,
+     "recall": 0.7133333333333334
+    },
+    {
+     "segment": "Online Order",
+     "n": 4309,
+     "bounce_rate": 0.1285681132513344,
+     "auc": 0.848840294769429,
+     "action_rate": 0.20422371779995357,
+     "recall": 0.6859205776173285
+    },
+    {
+     "segment": "Prescription Refill",
+     "n": 8137,
+     "bounce_rate": 0.13039203637704314,
+     "auc": 0.8623179120564716,
+     "action_rate": 0.204375076809635,
+     "recall": 0.708765315739868
+    },
+    {
+     "segment": "Walk-in",
+     "n": 9204,
+     "bounce_rate": 0.12961755758365928,
+     "auc": 0.8588128456649559,
+     "action_rate": 0.1926336375488918,
+     "recall": 0.6990779547359598
+    }
+   ],
+   "city_tier": [
+    {
+     "segment": "1",
+     "n": 7980,
+     "bounce_rate": 0.13045112781954887,
+     "auc": 0.8655711034223167,
+     "action_rate": 0.20300751879699247,
+     "recall": 0.7098943323727186
+    },
+    {
+     "segment": "2",
+     "n": 10054,
+     "bounce_rate": 0.1297990849413169,
+     "auc": 0.8568317167282173,
+     "action_rate": 0.1997215038790531,
+     "recall": 0.7134099616858237
+    },
+    {
+     "segment": "3",
+     "n": 5962,
+     "bounce_rate": 0.15296880241529687,
+     "auc": 0.8518974726420011,
+     "action_rate": 0.21251257967125126,
+     "recall": 0.6765350877192983
+    }
+   ]
+  },
+  "fairness": {
+   "action_gap": 0.0003875965345007115,
+   "recall_gap": 0.0054785903751420895
+  }
+ },
+ "risk_bands": [
+  {
+   "band": "Low (<5%)",
+   "requests": 11894,
+   "actual_bounce_rate": 0.0279,
+   "avg_predicted": 0.0305
+  },
+  {
+   "band": "Medium (5-15%)",
+   "requests": 6615,
+   "actual_bounce_rate": 0.0757,
+   "avg_predicted": 0.0803
+  },
+  {
+   "band": "High (15-30%)",
+   "requests": 1350,
+   "actual_bounce_rate": 0.2111,
+   "avg_predicted": 0.2126
+  },
+  {
+   "band": "Very High (>30%)",
+   "requests": 4137,
+   "actual_bounce_rate": 0.5173,
+   "avg_predicted": 0.5238
+  }
+ ],
+ "sql": {
+  "Portfolio KPIs": {
+   "query": "SELECT COUNT(*) AS requests, ROUND(AVG(bounced)*100,2) AS bounce_rate_pct, ROUND(SUM(ticket_value)/100000.0,1) AS revenue_lakh FROM scored_requests;",
+   "result": [
+    {
+     "requests": 23996,
+     "bounce_rate_pct": 13.58,
+     "revenue_lakh": 148.9
+    }
+   ]
+  },
+  "Bounce by risk band": {
+   "query": "SELECT risk_band, COUNT(*) AS requests, ROUND(AVG(bounced)*100,2) AS actual_bounce_pct, ROUND(AVG(bounce_probability)*100,2) AS avg_predicted_pct FROM scored_requests GROUP BY risk_band ORDER BY avg_predicted_pct;",
+   "result": [
+    {
+     "risk_band": "Low (<5%)",
+     "requests": 11894,
+     "actual_bounce_pct": 2.79,
+     "avg_predicted_pct": 3.05
+    },
+    {
+     "risk_band": "Medium (5-15%)",
+     "requests": 6615,
+     "actual_bounce_pct": 7.57,
+     "avg_predicted_pct": 8.03
+    },
+    {
+     "risk_band": "High (15-30%)",
+     "requests": 1350,
+     "actual_bounce_pct": 21.11,
+     "avg_predicted_pct": 21.26
+    },
+    {
+     "risk_band": "Very High (>30%)",
+     "requests": 4137,
+     "actual_bounce_pct": 51.73,
+     "avg_predicted_pct": 52.38
+    }
+   ]
+  },
+  "Action summary": {
+   "query": "SELECT recommended_action, COUNT(*) AS requests, ROUND(AVG(bounced)*100,2) AS bounce_pct, ROUND(SUM(CASE WHEN bounced=1 THEN ticket_value ELSE 0 END)/100000.0,2) AS lost_revenue_lakh FROM scored_requests GROUP BY recommended_action;",
+   "result": [
+    {
+     "recommended_action": "No action",
+     "requests": 19101,
+     "bounce_pct": 5.08,
+     "lost_revenue_lakh": 4.92
+    },
+    {
+     "recommended_action": "Pre-position stock / expedite",
+     "requests": 4895,
+     "bounce_pct": 46.72,
+     "lost_revenue_lakh": 20.95
+    }
+   ]
+  },
+  "Worst store-category combos": {
+   "query": "SELECT store_id, medicine_category, COUNT(*) AS requests, ROUND(AVG(bounced)*100,2) AS bounce_pct FROM scored_requests GROUP BY store_id, medicine_category HAVING COUNT(*) >= 100 ORDER BY bounce_pct DESC LIMIT 5;",
+   "result": [
+    {
+     "store_id": "ST12",
+     "medicine_category": "Dermatology",
+     "requests": 135,
+     "bounce_pct": 22.96
+    },
+    {
+     "store_id": "ST11",
+     "medicine_category": "Chronic Care",
+     "requests": 270,
+     "bounce_pct": 22.22
+    },
+    {
+     "store_id": "ST12",
+     "medicine_category": "Vitamins",
+     "requests": 213,
+     "bounce_pct": 22.07
+    },
+    {
+     "store_id": "ST10",
+     "medicine_category": "Dermatology",
+     "requests": 152,
+     "bounce_pct": 21.71
+    },
+    {
+     "store_id": "ST08",
+     "medicine_category": "Dermatology",
+     "requests": 141,
+     "bounce_pct": 21.28
+    }
+   ]
+  }
+ }
+}
